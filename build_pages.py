@@ -13,6 +13,7 @@ BASE = "https://yh-physiquechimie.pages.dev"
 TODAY = datetime.date.today().isoformat()
 WA = "212652236922"
 FB = "https://www.facebook.com/profile.php?id=61596309328709"
+IG = "https://www.instagram.com/yh_physiquechimie/"
 
 LEVELS = {
     "1ac": dict(short="1AC", long="1re année collège", alt="1APIC", ar="الأولى إعدادي"),
@@ -219,7 +220,7 @@ def _page(title, desc, canonical, body, jsonld, nav, extra_css, extra_js):
 {body}
 <footer><div class="wrap">
   <span>© Pr. Youness HAFIDI — Physique-Chimie · Consultation en ligne uniquement</span>
-  <span>WhatsApp / Tél. : <a href="https://wa.me/{WA}" target="_blank" rel="noopener">06 52 23 69 22</a> · <a href="{FB}" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.linkedin.com/in/youness-hafidi" target="_blank" rel="noopener">LinkedIn</a></span>
+  <span>WhatsApp / Tél. : <a href="https://wa.me/{WA}" target="_blank" rel="noopener">06 52 23 69 22</a> · <a href="{FB}" target="_blank" rel="noopener">Facebook</a> · <a href="{IG}" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.linkedin.com/in/youness-hafidi" target="_blank" rel="noopener">LinkedIn</a></span>
 </div></footer>
 <a class="wa-float" href="https://wa.me/{WA}" target="_blank" rel="noopener" aria-label="Discuter sur WhatsApp">{WA_SVG.replace('18','30',2)}</a>
 {extra_js}
@@ -802,7 +803,7 @@ ids.forEach(function(i){document.getElementById(i).addEventListener('input',go);
     ct = f"""<section class="head"><div class="wrap"><div class="crumbs"><a href="/">Accueil</a> › Contact</div><h1>Contact</h1><div class="ar" lang="ar">تواصل معي</div></div></section>
 <main class="wrap"><div class="intro" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><img src="/prof.webp" alt="Pr. Youness HAFIDI" width="96" height="96" style="width:96px;height:96px;border-radius:50%;border:3px solid var(--gold);object-fit:cover"><div style="flex:1;min-width:220px"><p><b>Pr. Youness HAFIDI</b> — professeur de physique-chimie</p><p>Une question sur un exercice, une remarque, ou un cours de soutien ? Écris-moi :</p></div></div>
 <div class="share"><a class="btn wa" href="https://wa.me/{WA}?text={E('Bonjour Pr. Hafidi,')}" target="_blank" rel="noopener" data-ev="clic_contact_page">{WA_SVG} WhatsApp : 06 52 23 69 22</a>
-<a class="btn" href="tel:+{WA}">📞 Appeler</a><a class="btn fb" href="{FB}" target="_blank" rel="noopener">{FB_SVG} Facebook</a>
+<a class="btn" href="tel:+{WA}">📞 Appeler</a><a class="btn fb" href="{FB}" target="_blank" rel="noopener">{FB_SVG} Facebook</a><a class="btn" href="{IG}" target="_blank" rel="noopener">📸 Instagram</a>
 <a class="btn" href="https://www.linkedin.com/in/youness-hafidi" target="_blank" rel="noopener">in LinkedIn</a></div>
 <h2 class="sec">Envoyer un message rapide</h2>
 <div class="intro"><p><input id="nm" placeholder="Ton prénom et ta classe" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit;margin-bottom:8px">
