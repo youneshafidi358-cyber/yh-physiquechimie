@@ -144,6 +144,11 @@
   bd.textContent = ".av-bw{background:#0f2350;padding:14px 0 18px}.av-band{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:14px;align-items:stretch}" +
     ".av-band>div{margin:0!important;width:auto!important;max-width:none!important}" +
     ".av-band .av-strip{flex-direction:column;justify-content:center;text-align:center;gap:6px}" +
+    ".av-bw{padding:10px 0 12px}.av-band{gap:10px}.av-band>div{padding:8px 14px!important;border-radius:12px!important}" +
+    ".av-band .av-strip{font-size:13px;gap:2px}.av-band .av-strip .st button{font-size:22px}.av-band .av-strip small{font-size:11.5px}" +
+    ".av-band .av-sum{gap:12px}.av-band .av-sum .big{min-width:70px}.av-band .av-sum .big b{font-size:24px}.av-band .av-sum .big .s{font-size:12px}.av-band .av-sum .big small{font-size:11.5px}" +
+    ".av-band .av-sum .bars{gap:1px;min-width:150px}.av-band .av-sum .r{font-size:11px;grid-template-columns:22px 1fr 24px}.av-band .av-sum .tr{height:6px}" +
+    ".av-band .av-car{min-height:0}.av-band .av-car h4{font-size:11px;margin-bottom:3px}.av-band .av-car .q{font-size:13.5px;line-height:1.4}.av-band .av-car .who{font-size:11.5px;margin-top:2px}.av-band .av-car .dots{margin-top:5px}.av-band .av-car .dots button{width:7px;height:7px}" +
     "@media (max-width:980px){.av-band{grid-template-columns:1fr 1fr}.av-band .av-car{grid-column:1/-1}}" +
     "@media (max-width:620px){.av-band{grid-template-columns:1fr}}";
   document.head.appendChild(bd);
