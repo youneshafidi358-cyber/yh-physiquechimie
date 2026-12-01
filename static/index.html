@@ -103,6 +103,11 @@ var s=document.createElement("script");s.src="/js/pdf.min.js";s.async=true;s.onl
   .prof{position:absolute;left:14px;bottom:14px;right:14px;display:flex;gap:12px;align-items:center;background:rgba(11,29,69,.86);backdrop-filter:blur(6px);border-radius:14px;padding:10px 12px}
   .prof img{width:50px;height:50px;border-radius:50%;border:2px solid var(--gold);background:#fff}
   .prof b{display:block;font-family:Fraunces,serif;font-size:17px}.prof span{font-size:13px;color:#c9d5ef}
+  /* Bouton « Choisir mon niveau » lumineux */
+  @keyframes yhglow{0%,100%{box-shadow:0 0 0 0 rgba(255,214,102,.75),0 0 14px 2px rgba(255,214,102,.45)}50%{box-shadow:0 0 0 10px rgba(255,214,102,0),0 0 28px 8px rgba(255,214,102,.7)}}
+  .hcta .cbtn.gold{animation:yhglow 1.8s ease-in-out infinite;background:linear-gradient(180deg,#ffe08a,#f5b400);color:#1d1400;font-weight:800}
+  .hcta .cbtn.gold:hover{filter:brightness(1.08);transform:translateY(-1px)}
+  @media(prefers-reduced-motion:reduce){.hcta .cbtn.gold{animation:none;box-shadow:0 0 18px 4px rgba(255,214,102,.6)}}
   /* Bannière en arrière-plan du haut de page (grand écran) */
   @media(min-width:861px){
     .hero2{background:linear-gradient(90deg,#0b1d45 0,#0b1d45 640px,rgba(11,29,69,.8) 730px,rgba(11,29,69,0) 830px),url(/banniere-yh.jpg) right center/auto min(100%,calc((100vw - 720px)*.84)) no-repeat,#0b1d45;min-height:560px}
