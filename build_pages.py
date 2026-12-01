@@ -196,11 +196,12 @@ def _page(title, desc, canonical, body, jsonld, nav, extra_css, extra_js):
 <link rel="canonical" href="{canonical}">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="icon" href="/logo.jpg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0f2350">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="YH Physique-Chimie">
+<meta property="og:site_name" content="YH Labo">
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{canonical}">
@@ -214,7 +215,7 @@ def _page(title, desc, canonical, body, jsonld, nav, extra_css, extra_js):
 <body>
 <header class="top"><div class="wrap">
   <a href="/"><img src="/logo.jpg" alt="Logo YH Physique-Chimie"></a>
-  <a class="brand" href="/">YH Physique-Chimie<small>Pr. Youness HAFIDI</small></a>
+  <a class="brand" href="/">YH Labo<small>Pr. Youness HAFIDI</small></a>
   {nav}
 </div></header>
 {body}
@@ -440,7 +441,7 @@ def build():
         if len(desc) > 160:
             desc = desc.replace(" Gratuit, par Pr. Youness HAFIDI.", " Gratuit.")
         if len(title) + 21 <= 70:
-            title += " | YH Physique-Chimie"
+            title += " | YH Labo"
         cards = ""
         for it in sorted(L["items"], key=lambda i: (i.get("ordre", 0), rank.get(i["type"], 9)) if L["unite"].startswith("Contrôles") else (rank.get(i["type"], 9), i.get("ordre", 0))):
             from urllib.parse import quote
@@ -582,7 +583,7 @@ def build():
 <p class="ar" lang="ar" style="font-size:22px;color:#7a5a00">قريبا بإذن الله</p><p>Les séries, corrigés et résumés de ce niveau arrivent très prochainement.</p></div>
 <div class="soutien">⭐ <b>Cours de soutien</b> {info['short']} dès maintenant — <a href="https://wa.me/{WA}" target="_blank" rel="noopener">WhatsApp 06 52 23 69 22</a></div></main>"""
         d = os.path.join(SITE, "niveau", niv); os.makedirs(d, exist_ok=True)
-        open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page(f"Physique-Chimie {info['short']} – bientôt | YH Physique-Chimie", f"Physique-chimie {info['long']} : bientôt disponible.", url, body,
+        open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page(f"Physique-Chimie {info['short']} – bientôt | YH Labo", f"Physique-chimie {info['long']} : bientôt disponible.", url, body,
             {"@context": "https://schema.org", "@type": "WebPage", "url": url}, niv).replace('<meta name="viewport"', '<meta name="robots" content="noindex">\n<meta name="viewport"', 1))
 
     # Page dédiée « Examens locaux 3AC » (référencement : mots-clés recherchés par les élèves)
@@ -751,7 +752,7 @@ ids.forEach(function(i){document.getElementById(i).addEventListener('input',go);
         if niv not in USED_LEVELS:
             allli += f'<h2 class="sec">{LEVELS[niv]["short"]} – {LEVELS[niv]["long"]} <small style="font-family:Inter;font-size:13px;color:#7a5a00;background:var(--gold-soft);padding:3px 10px;border-radius:99px">Bientôt · قريبا</small></h2>'
     url = f"{BASE}/lecons/"
-    t = "Leçons de physique-chimie 2AC, 3AC, TCS | YH Physique-Chimie"
+    t = "Leçons de physique-chimie 2AC, 3AC, TCS | YH Labo"
     dsc = "Toutes les leçons de physique-chimie de Pr. Youness HAFIDI : séries d'exercices et corrigés en ligne pour la 2AC, la 3AC et le tronc commun scientifique."
     body = f"""<section class="head"><div class="wrap"><div class="crumbs"><a href="/">Accueil</a> › Toutes les leçons</div>
 <h1>Toutes les leçons</h1><div class="ar" lang="ar">جميع الدروس</div></div></section>
@@ -763,7 +764,7 @@ ids.forEach(function(i){document.getElementById(i).addEventListener('input',go);
     body404 = f"""<section class="head"><div class="wrap"><h1>Page introuvable</h1>
 <div class="ar" lang="ar">هذه الصفحة غير موجودة</div></div></section>
 <main class="wrap"><div class="intro"><p>L'adresse tapée n'existe pas (vérifie l'orthographe, sans majuscules). Choisis une leçon ci-dessous ou <a href="/">reviens à l'accueil</a>.</p></div>{allli}</main>"""
-    html404 = page("Page introuvable | YH Physique-Chimie", dsc, f"{BASE}/", body404, {"@context": "https://schema.org", "@type": "WebPage"})
+    html404 = page("Page introuvable | YH Labo", dsc, f"{BASE}/", body404, {"@context": "https://schema.org", "@type": "WebPage"})
     html404 = html404.replace('<meta name="viewport"', '<meta name="robots" content="noindex">\n<meta name="viewport"', 1)
     open(os.path.join(SITE, "404.html"), "w", encoding="utf-8").write(html404)
 
@@ -784,7 +785,7 @@ ids.forEach(function(i){document.getElementById(i).addEventListener('input',go);
     body = f"""<section class="head"><div class="wrap"><div class="crumbs"><a href="/">Accueil</a> › Simulations</div><h1>Les simulations</h1>
 <div class="ar" lang="ar">المختبر الافتراضي</div></div></section>
 <main class="wrap"><div class="intro"><p>Chaque simulation se trouve maintenant <b>dans son cours</b>, à l'endroit où on en a besoin. Choisis-en une :</p></div><div class="lcards">{simcards}</div></main>"""
-    html_s = page("Simulations interactives de physique-chimie | YH Physique-Chimie", "Les simulations de Pr. Youness HAFIDI, intégrées dans les cours.", surl, body,
+    html_s = page("Simulations interactives de physique-chimie | YH Labo", "Les simulations de Pr. Youness HAFIDI, intégrées dans les cours.", surl, body,
                   {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Simulations", "url": surl}, "sim")
     open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(html_s.replace('<meta name="viewport"', '<meta name="robots" content="noindex">\n<meta name="viewport"', 1))
 
@@ -798,7 +799,7 @@ ids.forEach(function(i){document.getElementById(i).addEventListener('input',go);
 <div class="lcards"><a class="lc" style="--c:#1f4e9c" href="/lecons/"><span class="lc-code">01</span><span class="lc-t">📖 Lis le cours</span><span class="lc-m">Définitions, relations et simulation, directement dans la leçon.</span><span class="lc-go">Choisir une leçon →</span></a><a class="lc" style="--c:#1f4e9c" href="/lecons/"><span class="lc-code">02</span><span class="lc-t">✍️ Cherche les exercices</span><span class="lc-m">Seul, sur ta feuille, avant de regarder la correction.</span><span class="lc-go">Choisir une leçon →</span></a><a class="lc" style="--c:#1f4e9c" href="/lecons/"><span class="lc-code">03</span><span class="lc-t">✅ Vérifie</span><span class="lc-m">Clique sur « Voir la réponse » et lis l'erreur fréquente.</span><span class="lc-go">Choisir une leçon →</span></a><a class="lc" style="--c:#1f4e9c" href="/lecons/"><span class="lc-code">04</span><span class="lc-t">🎯 Teste-toi</span><span class="lc-m">Fais le quiz et les applications interactives.</span><span class="lc-go">Choisir une leçon →</span></a></div>
 <div class="soutien">⭐ <b>Cours de soutien</b> (en ligne ou à domicile) : <a href="https://wa.me/{WA}" target="_blank" rel="noopener">WhatsApp 06 52 23 69 22</a></div></main>"""
     os.makedirs(os.path.join(SITE, "a-propos"), exist_ok=True)
-    open(os.path.join(SITE, "a-propos", "index.html"), "w", encoding="utf-8").write(page("À propos – Pr. Youness HAFIDI | YH Physique-Chimie", "Pr. Youness HAFIDI, professeur de physique-chimie au cycle secondaire : ressources gratuites pour les élèves.", f"{BASE}/a-propos/", ab,
+    open(os.path.join(SITE, "a-propos", "index.html"), "w", encoding="utf-8").write(page("À propos – Pr. Youness HAFIDI | YH Labo", "Pr. Youness HAFIDI, professeur de physique-chimie au cycle secondaire : ressources gratuites pour les élèves.", f"{BASE}/a-propos/", ab,
         {"@context": "https://schema.org", "@type": "AboutPage", "url": f"{BASE}/a-propos/"}, "apropos"))
     ct = f"""<section class="head"><div class="wrap"><div class="crumbs"><a href="/">Accueil</a> › Contact</div><h1>Contact</h1><div class="ar" lang="ar">تواصل معي</div></div></section>
 <main class="wrap"><div class="intro" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><img src="/prof.webp" alt="Pr. Youness HAFIDI" width="96" height="96" style="width:96px;height:96px;border-radius:50%;border:3px solid var(--gold);object-fit:cover"><div style="flex:1;min-width:220px"><p><b>Pr. Youness HAFIDI</b> — professeur de physique-chimie</p><p>Une question sur un exercice, une remarque, ou un cours de soutien ? Écris-moi :</p></div></div>
@@ -810,7 +811,7 @@ ids.forEach(function(i){document.getElementById(i).addEventListener('input',go);
 <textarea id="ms" rows="4" placeholder="Ton message…" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit"></textarea></p>
 <p><button class="btn wa" type="button" onclick="location.href='https://wa.me/{WA}?text='+encodeURIComponent('Bonjour Pr. Hafidi, je suis '+document.getElementById('nm').value+'.\\n'+document.getElementById('ms').value)">Envoyer sur WhatsApp</button></p></div></main>"""
     os.makedirs(os.path.join(SITE, "contact"), exist_ok=True)
-    open(os.path.join(SITE, "contact", "index.html"), "w", encoding="utf-8").write(page("Contact – Pr. Youness HAFIDI | YH Physique-Chimie", "Contacter Pr. Youness HAFIDI : WhatsApp 06 52 23 69 22, Facebook, LinkedIn.", f"{BASE}/contact/", ct,
+    open(os.path.join(SITE, "contact", "index.html"), "w", encoding="utf-8").write(page("Contact – Pr. Youness HAFIDI | YH Labo", "Contacter Pr. Youness HAFIDI : WhatsApp 06 52 23 69 22, Facebook, LinkedIn.", f"{BASE}/contact/", ct,
         {"@context": "https://schema.org", "@type": "ContactPage", "url": f"{BASE}/contact/"}, "contact"))
     urls += [(f"{BASE}/a-propos/", "0.5"), (f"{BASE}/contact/", "0.5")]
 
@@ -830,7 +831,7 @@ ids.forEach(function(i){document.getElementById(i).addEventListener('input',go);
         else:
             blk += f'<div class="ix-lvl"><span class="ix-h">{info["short"]} – {info["long"]}</span><span class="ix-soon">Bientôt · قريبا</span></div>\n'
     ix = open(os.path.join(SITE, "index.html"), encoding="utf-8").read()
-    ix = re.sub(r"<!--NAV-->.*?<!--/NAV-->", lambda m: '<!--NAV--><header class="top"><div class="wrap"><a class="brand" href="/"><img src="/logo.jpg" alt="">YH Physique-Chimie</a>' + nav_html("home") + '</div></header><!--/NAV-->', ix, flags=re.S)
+    ix = re.sub(r"<!--NAV-->.*?<!--/NAV-->", lambda m: '<!--NAV--><header class="top"><div class="wrap"><a class="brand" href="/"><img src="/logo.jpg" alt="">YH Labo</a>' + nav_html("home") + '</div></header><!--/NAV-->', ix, flags=re.S)
     COLS = {"1ac":"#0e7c86","2ac":"#1f4e9c","3ac":"#7a3fa8","tc":"#c0392b","1bac":"#8a5a10","2bac":"#2e7d4f"}
     nv = ""
     for niv in ORDER:
