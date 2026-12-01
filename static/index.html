@@ -105,7 +105,7 @@ var s=document.createElement("script");s.src="/js/pdf.min.js";s.async=true;s.onl
   .prof b{display:block;font-family:Fraunces,serif;font-size:17px}.prof span{font-size:13px;color:#c9d5ef}
   /* Bannière en arrière-plan du haut de page (grand écran) */
   @media(min-width:861px){
-    .hero2{background:linear-gradient(90deg,#0b1d45 0%,#0b1d45 42%,rgba(11,29,69,.85) 54%,rgba(11,29,69,.2) 66%,rgba(11,29,69,0) 76%),url(/banniere-yh.jpg) right center/auto 100% no-repeat,#0b1d45;min-height:560px}
+    .hero2{background:linear-gradient(90deg,#0b1d45 0,#0b1d45 640px,rgba(11,29,69,.8) 730px,rgba(11,29,69,0) 830px),url(/banniere-yh.jpg) right center/auto min(100%,calc((100vw - 720px)*.84)) no-repeat,#0b1d45;min-height:560px}
     .h2grid{grid-template-columns:minmax(0,620px) 1fr}
     .h2art .artcard{display:none}
     .h2art{align-self:end;justify-self:end}
