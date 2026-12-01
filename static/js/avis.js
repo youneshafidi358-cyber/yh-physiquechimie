@@ -110,7 +110,7 @@
       [1, 2, 3, 4, 5].map(function (n) { return '<button type="button" data-n="' + n + '" aria-label="' + n + ' étoile' + (n > 1 ? "s" : "") + '">★</button>'; }).join("") +
       '</span><small class="inf"></small>';
     var grid = document.querySelector(".hero2 .h2grid"), band = null;
-    if (grid) { band = document.createElement("div"); band.className = "av-band"; grid.appendChild(band); band.appendChild(strip); }
+    if (grid) { var bw = document.createElement("div"); bw.className = "av-bw"; bw.innerHTML = '<div class="wrap"><div class="av-band"></div></div>'; grid.closest(".hero2").insertAdjacentElement("afterend", bw); band = bw.querySelector(".av-band"); band.appendChild(strip); }
     else hero.insertAdjacentElement("afterend", strip);
     info = strip.querySelector(".inf");
     var sb = strip.querySelectorAll(".st button"), mine = +(ls("yh_avis_note") || 0);
@@ -141,7 +141,7 @@
     ".av-car h4{margin:0 0 6px;font-size:13px;color:#565f74;font-weight:700;text-transform:uppercase;letter-spacing:.04em}";
   document.head.appendChild(cc);
   var bd = document.createElement("style");
-  bd.textContent = ".av-band{grid-column:1/-1;display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:14px;align-items:stretch}" +
+  bd.textContent = ".av-bw{background:#0f2350;padding:14px 0 18px}.av-band{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:14px;align-items:stretch}" +
     ".av-band>div{margin:0!important;width:auto!important;max-width:none!important}" +
     ".av-band .av-strip{flex-direction:column;justify-content:center;text-align:center;gap:6px}" +
     "@media (max-width:980px){.av-band{grid-template-columns:1fr 1fr}.av-band .av-car{grid-column:1/-1}}" +
