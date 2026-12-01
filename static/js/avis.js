@@ -150,7 +150,7 @@
     ".av-band .av-sum .bars{gap:1px;min-width:150px}.av-band .av-sum .r{font-size:11px;grid-template-columns:22px 1fr 24px}.av-band .av-sum .tr{height:6px}" +
     ".av-band .av-car{min-height:0}.av-band .av-car h4{font-size:11px;margin-bottom:3px}.av-band .av-car .q{font-size:13.5px;line-height:1.4}.av-band .av-car .who{font-size:11.5px;margin-top:2px}.av-band .av-car .dots{margin-top:5px}.av-band .av-car .dots button{width:7px;height:7px}" +
     "@media (max-width:980px){.av-band{grid-template-columns:1fr 1fr}.av-band .av-car{grid-column:1/-1}}" +
-    "@media (max-width:620px){.av-band{grid-template-columns:1fr}}";
+    "@media (max-width:620px){.av-band{grid-template-columns:1fr}}@media (max-width:860px){.av-fab.done{display:none}}";
   document.head.appendChild(bd);
   function ilya(t) { var j = Math.floor((Date.now() - t) / 864e5); return j <= 0 ? "aujourd'hui" : j === 1 ? "hier" : "il y a " + j + " jours"; }
   function esc2(x) { return String(x).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }

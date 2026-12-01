@@ -109,7 +109,7 @@ var s=document.createElement("script");s.src="/js/pdf.min.js";s.async=true;s.onl
   .hcta .cbtn.gold:hover{filter:brightness(1.08);transform:translateY(-1px)}
   @media(prefers-reduced-motion:reduce){.hcta .cbtn.gold{animation:none;box-shadow:0 0 18px 4px rgba(255,214,102,.6)}}
   /* Bannière en arrière-plan du haut de page (grand écran) */
-  @media(min-width:861px){
+  @media(min-width:1150px){
     .hero2{background:linear-gradient(90deg,#0b1d45 0,#0b1d45 640px,rgba(11,29,69,.8) 730px,rgba(11,29,69,0) 830px),url(/banniere-yh.jpg) right center/auto min(100%,calc((100vw - 720px)*.84)) no-repeat,#0b1d45;min-height:560px}
     .h2grid{grid-template-columns:minmax(0,620px) 1fr}
     .h2art .artcard{display:none}
@@ -121,7 +121,22 @@ var s=document.createElement("script");s.src="/js/pdf.min.js";s.async=true;s.onl
   .pbadge{display:none;gap:10px;align-items:center;background:rgba(11,29,69,.82);backdrop-filter:blur(6px);border-radius:14px;padding:8px 14px 8px 8px;border:1px solid rgba(212,160,23,.5)}
   .pbadge img{width:44px;height:44px;border-radius:50%;border:2px solid var(--gold);background:#fff}
   .pbadge b{display:block;font-family:Fraunces,serif;font-size:16px}.pbadge span{font-size:12.5px;color:#c9d5ef}
-  @media(max-width:860px){.prof{position:static;border-radius:0}}
+  @media(max-width:1149px){
+    .hero2 .h2grid{grid-template-columns:minmax(0,1fr);gap:18px}
+    .h2art{order:-1;max-width:640px;width:100%}
+    .artcard{border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+    .artcard>img{aspect-ratio:1400/640;object-fit:cover;object-position:top}
+    .artcard .prof{display:none}
+  }
+  @media(max-width:860px){
+    .hero2{padding:16px 0 22px}
+    .hero2 h1{font-size:clamp(26px,7.4vw,34px);margin:12px 0 8px}
+    .lead2{font-size:15.5px}
+    .hsearch{margin-top:14px}.hsearch input{font-size:15px;padding:9px 2px}.hsearch button{min-height:40px;font-size:14.5px}
+    .quick{gap:6px;margin-top:10px;font-size:13px}.quick button{min-height:32px;padding:5px 11px;font-size:13px}
+    .hcta{margin-top:14px}.hcta .cbtn{min-height:42px;font-size:15px}
+    .hero2 .contacts{gap:8px}.hero2 .contacts .cbtn{min-height:38px;padding:7px 12px;font-size:14px}
+  }
   .blk{padding:46px 0}.blk.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .bt2{font-size:clamp(24px,3vw,32px);color:var(--navy);margin-bottom:20px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
   .bt2 span{font-family:"Noto Naskh Arabic",Tahoma,serif;font-size:.62em;color:#7a5a00;font-weight:600}
@@ -938,7 +953,7 @@ function setType(t){ showRes(); state.type=t; document.querySelectorAll('#typeSe
 start();
 </script>
 <script defer src="/js/soutien.js?v=de763b40"></script>
-<script defer src="/js/avis.js?v=963491fc"></script>
+<script defer src="/js/avis.js?v=0de1dc46"></script>
 <script defer src="/js/suivre.js?v=d85949f6"></script>
 <script defer src="/js/lang.js?v=dc16d5d3"></script>
 </body>
