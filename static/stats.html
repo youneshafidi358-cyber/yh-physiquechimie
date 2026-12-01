@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Statistiques — YH Physique-Chimie</title>
+<title>Statistiques — YH Labo</title>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -77,6 +77,8 @@ function loginView(err){
   $("#f").onsubmit = e => { e.preventDefault(); const k=$("#k").value.trim(); if(k){ try{localStorage.setItem("yh_stats_cle",k);}catch(_){} load(k); } };
 }
 
+let BOTS_EXCLUS = 0;
+const cn = c => String(c.canal||"").toLowerCase();
 async function load(cle){
   if(!STATS_URL){ $("#app").innerHTML='<div class="login"><h1 style="font-size:20px">Pas encore configuré</h1><p class="info">Le lien du script Google n\'est pas encore ajouté.</p></div>'; return; }
   $("#app").innerHTML = '<div class="login"><img src="logo.jpg" alt=""><p>Chargement des statistiques…</p></div>';
@@ -85,6 +87,8 @@ async function load(cle){
     const d = await r.json();
     if(d.erreur){ try{localStorage.removeItem("yh_stats_cle");}catch(_){} return loginView("Code incorrect."); }
     ROWS = (d.lignes||[]).map(r=>({t:+r[0],ev:r[1],vid:r[2],src:r[3]||"direct",dev:r[4]||"?",br:r[5]||"?",niveau:r[6],titre:r[7],type:r[8],canal:r[9],nouveau:+r[10]===1}));
+    { const bots=new Set(); ROWS.forEach(r=>{ if(r.vid && (estRobot(r) || (r.ev==="visite" && BOT_VILLES.has((r.canal||"")+"|"+(r.type||""))))) bots.add(r.vid); });
+      BOTS_EXCLUS = ROWS.filter(r=>r.ev==="visite"&&bots.has(r.vid)).length; ROWS = ROWS.filter(r=>!bots.has(r.vid)); }
     /* Reprise des notes enregistrées dans le Google Sheet vers la note publique du site */
     try{ const last={}; ROWS.forEach(r=>{ const n=+r.niveau; if(r.ev==="avis"&&n>=1&&n<=5&&r.vid&&(!last[r.vid]||last[r.vid].t<r.t)) last[r.vid]={vid:r.vid,note:n,t:r.t,c:r.titre||"",v:villeAvis(r)}; });
       /* commentaire : le plus récent non vide de chaque visiteur */
@@ -94,13 +98,24 @@ async function load(cle){
   }catch(e){ loginView("Impossible de charger les données. Vérifiez votre connexion."); }
 }
 
+function niveauNorm(r){ const t=(r.niveau||"")+" "+(r.titre||""); const m=t.match(/\b(1AC|2AC|3AC|TCS?|1BAC|2BAC)\b/i); if(!m) return r.niveau||""; const k=m[1].toUpperCase(); return k==="TC"?"TCS":k; }
+function typeNorm(r){ const t=(r.titre||"").toLowerCase(), y=(r.type||"").toLowerCase();
+  const corr=/corrig/.test(t)||/corrig/.test(y);
+  if(/examen national|national du bac/.test(t)) return corr?"Examen national – corrigé":"Examen national – sujet";
+  if(/examen local/.test(t)||/examen local/.test(y)) return corr?"Examen local – corrigé":"Examen local – sujet";
+  if(/le[cç]on/.test(t)||/cours/.test(y)) return "Cours";
+  if(/devoir|contr[oô]le/.test(t)||/devoir/.test(y)) return corr?"Devoir – corrigé":"Devoir surveillé";
+  if(corr) return "Série – corrigé"; if(/s[ée]rie/.test(t)||/s[ée]rie/.test(y)) return "Série"; return r.type||"Autre"; }
 function count(arr, key){ const m={}; arr.forEach(x=>{ const k=key(x); if(k) m[k]=(m[k]||0)+1; }); return Object.entries(m).sort((a,b)=>b[1]-a[1]); }
 function bars(list, total, color){
   if(!list.length) return '<div class="empty">Pas encore de données.</div>';
   return '<div class="bars">'+list.map(([k,v],i)=>{ const p=total?Math.round(v*100/total):0;
     return `<div class="bar"><div class="top"><span>${esc(k)}</span><b>${v} · ${p} %</b></div><div class="track"><div class="fill" style="width:${p}%;background:${color||COLORS[i%COLORS.length]}"></div></div></div>`; }).join("")+'</div>';
 }
-const LABEL_SRC = {facebook:"Facebook",whatsapp:"WhatsApp",google:"Google",direct:"Lien direct / favori",instagram:"Instagram",youtube:"YouTube"};
+const LABEL_SRC = {facebook:"Facebook",fb:"Facebook",m:"Facebook",whatsapp:"WhatsApp",wa:"WhatsApp",google:"Google",direct:"Lien direct / favori",instagram:"Instagram",ig:"Instagram",youtube:"YouTube",yt:"YouTube",tiktok:"TikTok",linkedin:"LinkedIn"};
+/* Robots : serveurs de centres de données (Google, Meta, Microsoft…) qui visitent automatiquement le site — exclus des chiffres */
+const BOT_VILLES = new Set(["Springfield|Nebraska","Boardman|Oregon","Council Bluffs|Iowa","Ashburn|Virginia","The Dalles|Oregon","Falkenstein|Saxony","Nuremberg|Bavaria","Fort Worth|Texas","Dallas|Texas","Santa Clara|California","North Charleston|South Carolina","Columbus|Ohio","Des Moines|Iowa","Quincy|Washington","Prineville|Oregon","Forest City|North Carolina","Lenoir|North Carolina","Clarksville|Tennessee","Altoona|Iowa","Mountain View|California","Menlo Park|California","Helsinki|Uusimaa","Hamina|Kymenlaakso"]);
+const estRobot = r => /bot|crawl|spider|headless|lighthouse|preview/i.test(r.br||"");
 
 /* Ville connue d'un visiteur (vid) : d'après n'importe laquelle de ses visites récentes. Permet de retrouver la ville des anciennes visites et des anciens avis des visiteurs qui reviennent. */
 function vidVilles(){ const m={}; ROWS.forEach(r=>{ if(r.ev==="visite"&&r.canal&&r.vid) m[r.vid]={v:r.canal,reg:r.type||""}; else if(r.ev==="avis"&&r.canal&&!(r.type&&String(r.type).startsWith("/"))&&r.vid&&!m[r.vid]) m[r.vid]={v:r.canal,reg:r.type||""}; }); return m; }
@@ -138,7 +153,7 @@ function avisHtml(rows){
 function hms(sec){ sec=Math.round(sec); if(sec<60) return sec+" s"; const m=Math.floor(sec/60), h=Math.floor(m/60); return h? h+" h "+String(m%60).padStart(2,"0")+" min" : m+" min "+String(sec%60).padStart(2,"0")+" s"; }
 function dureeHtml(durs){
   if(!durs.length) return '<div class="empty">Pas encore de données (le temps est compté à partir de maintenant, quand l\'élève ferme le document).</div>';
-  const m={}; durs.forEach(r=>{ const k=r.titre||"?"; const x=m[k]||(m[k]={n:0,tot:0,niv:r.niveau,type:r.type}); x.n++; x.tot+= +r.canal||0; });
+  const m={}; durs.forEach(r=>{ const k=r.titre||"?"; const x=m[k]||(m[k]={n:0,tot:0,niv:niveauNorm(r),type:typeNorm(r)}); x.n++; x.tot+= +r.canal||0; });
   const l=Object.entries(m).sort((a,b)=>b[1].tot-a[1].tot).slice(0,30);
   return '<table><tr><th>#</th><th>Document</th><th>Niveau</th><th style="text-align:right">Lectures</th><th style="text-align:right">Temps moyen</th><th style="text-align:right">Temps total</th></tr>'+
     l.map(([k,x],i)=>`<tr><td>${i+1}</td><td>${esc(k)}<div style="color:#565f74;font-size:12px">${esc(x.type||"")}</div></td><td>${esc(x.niv||"")}</td><td class="n">${x.n}</td><td class="n">${hms(x.tot/x.n)}</td><td class="n">${hms(x.tot)}</td></tr>`).join("")+'</table>';
@@ -179,7 +194,7 @@ function render(){
   $("#app").innerHTML = `
   <header><div class="wrap">
     <img src="logo.jpg" alt="">
-    <div><h1>Statistiques du site</h1><p>YH Physique-Chimie · Pr. Youness HAFIDI</p></div>
+    <div><h1>Statistiques du site</h1><p>YH Labo · Pr. Youness HAFIDI</p></div>
     <div class="periods">${[["1","Aujourd'hui"],["7","7 jours"],["30","30 jours"],["all","Tout"]].map(([k,l])=>`<button data-p="${k}" aria-pressed="${PERIOD===k}">${l}</button>`).join("")}
       <button id="refresh">↻ Actualiser</button></div>
   </div></header>
@@ -191,16 +206,16 @@ function render(){
       <div class="kpi"><div class="l">⭐ Note des visiteurs</div><div class="v" id="kNote">${avN? avM.toFixed(1).replace(".",",")+"/5" : "–"}</div><div class="s">${avN} avis · ${avAll.filter(r=>r.titre).length} commentaires</div></div>
       <div class="kpi"><div class="l">⏱ Temps de lecture</div><div class="v">${durs.length? hms(durTot/durs.length) : "–"}</div><div class="s">moyen par document · total ${hms(durTot)}</div></div>
       <div class="kpi"><div class="l">🔔 Abonnés aux nouveautés</div><div class="v" id="kAb">–</div><div class="s">reçoivent une notification à chaque nouveau document</div></div>
-      <div class="kpi"><div class="l">Clics de contact</div><div class="v">${contacts.length}</div><div class="s">WhatsApp ${contacts.filter(c=>c.canal==="WhatsApp").length} · Tél. ${contacts.filter(c=>c.canal==="Téléphone").length} · FB ${contacts.filter(c=>c.canal==="Facebook").length}</div></div>
+      <div class="kpi"><div class="l">Clics de contact</div><div class="v">${contacts.length}</div><div class="s">WhatsApp ${contacts.filter(c=>cn(c)==="whatsapp").length} · Tél. ${contacts.filter(c=>cn(c)==="téléphone").length} · FB ${contacts.filter(c=>cn(c)==="facebook").length} · Insta ${contacts.filter(c=>cn(c)==="instagram").length}</div></div>
     </div>
     <div class="grid">
-      <div class="box full"><h2>⭐ Avis et commentaires des visiteurs</h2><div id="comsAll"></div>${avisHtml(rows)}</div>
+      <div class="box full"><h2>⭐ Avis et commentaires des visiteurs</h2><p style="color:#565f74;font-size:13px;margin:-4px 0 8px">La note et la répartition ci-dessous concernent la période choisie ; la liste « Tous les commentaires » regroupe tous les avis depuis le début.</p><div id="comsAll"></div>${avisHtml(rows)}</div>
       <div class="box full"><h2>📍 Villes des visiteurs</h2>${villesHtml(rows)}</div>
       <div class="box full"><h2>Visites par jour</h2><div style="height:230px"><canvas id="cDays"></canvas></div></div>
       <div class="box"><h2>D'où viennent les visiteurs</h2><div style="height:220px"><canvas id="cSrc"></canvas></div><div id="lSrc" style="margin-top:12px"></div></div>
       <div class="box"><h2>Appareils</h2><div style="height:220px"><canvas id="cDev"></canvas></div><div id="lDev" style="margin-top:12px"></div></div>
-      <div class="box"><h2>Niveaux les plus consultés</h2>${bars(count(docs,r=>r.niveau), docs.length, "#d4a017")}</div>
-      <div class="box"><h2>Séries ou corrigés</h2>${bars(count(docs,r=>r.type), docs.length, "#2e7d4f")}</div>
+      <div class="box"><h2>Niveaux les plus consultés</h2>${bars(count(docs,r=>niveauNorm(r)), docs.length, "#d4a017")}</div>
+      <div class="box"><h2>Types de documents</h2>${bars(count(docs,r=>typeNorm(r)), docs.length, "#2e7d4f")}</div>
       <div class="box full"><h2>Documents les plus ouverts</h2>${
         (()=>{ const l=count(docs,r=>r.titre); if(!l.length) return '<div class="empty">Pas encore de données.</div>';
           return '<table><tr><th>#</th><th>Document</th><th style="text-align:right">Ouvertures</th><th style="text-align:right">%</th></tr>'+
@@ -212,7 +227,7 @@ function render(){
       <div class="box"><h2>Navigateurs</h2>${bars(count(visits,r=>r.br), visits.length)}</div>
       <div class="box"><h2>Heures de visite</h2><div style="height:200px"><canvas id="cHours"></canvas></div></div>
     </div>
-    <p class="info">Données enregistrées dans votre Google Sheet « Statistiques YH ». Mise à jour à chaque actualisation.</p>
+    <p class="info">Données enregistrées dans votre Google Sheet « Statistiques YH ». Mise à jour à chaque actualisation.${BOTS_EXCLUS?` · ${BOTS_EXCLUS} visite(s) de robots (serveurs de Google, Meta…) exclue(s) des chiffres.`:""}</p>
   </main>`;
 
   document.querySelectorAll(".periods button[data-p]").forEach(b=>b.onclick=()=>{ PERIOD=b.dataset.p; render(); });

@@ -860,7 +860,7 @@ document.querySelector(".langs")?.addEventListener("click", e=>{
 document.addEventListener('click', e=>{
   const a = e.target.closest('a[href]'); if(!a) return;
   const h = a.getAttribute('href');
-  const canal = h.includes('wa.me') ? 'WhatsApp' : h.startsWith('tel:') ? 'Téléphone' : h.includes('facebook.com') ? 'Facebook' : null;
+  const canal = h.includes('wa.me') ? 'WhatsApp' : h.startsWith('tel:') ? 'Téléphone' : h.includes('facebook.com') ? 'Facebook' : h.includes('instagram.com') ? 'Instagram' : null;
   if(canal) track('clic_contact', {canal, emplacement: a.closest('.soutien') ? 'soutien' : a.classList.contains('wa-float') ? 'bouton_flottant' : 'entete'});
 });
 /* ---------- Démarrage ---------- */
