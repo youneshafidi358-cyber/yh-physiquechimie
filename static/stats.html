@@ -102,6 +102,7 @@ function niveauNorm(r){ const t=(r.niveau||"")+" "+(r.titre||""); const m=t.matc
 function typeNorm(r){ const t=(r.titre||"").toLowerCase(), y=(r.type||"").toLowerCase();
   const corr=/corrig/.test(t)||/corrig/.test(y);
   if(/examen national|national du bac/.test(t)) return corr?"Examen national – corrigé":"Examen national – sujet";
+  if(/corrig[ée] d[ée]taill[ée] – sujet/.test(t)) return "Examen local – corrigé";
   if(/examen local/.test(t)||/examen local/.test(y)) return corr?"Examen local – corrigé":"Examen local – sujet";
   if(/le[cç]on/.test(t)||/cours/.test(y)) return "Cours";
   if(/devoir|contr[oô]le/.test(t)||/devoir/.test(y)) return corr?"Devoir – corrigé":"Devoir surveillé";
