@@ -109,7 +109,10 @@
     strip.innerHTML = '<span>Donne ta note au site :</span><span class="st" role="group" aria-label="Choisis une note de 1 à 5 étoiles">' +
       [1, 2, 3, 4, 5].map(function (n) { return '<button type="button" data-n="' + n + '" aria-label="' + n + ' étoile' + (n > 1 ? "s" : "") + '">★</button>'; }).join("") +
       '</span><small class="inf"></small>';
-    hero.insertAdjacentElement("afterend", strip); info = strip.querySelector(".inf");
+    var grid = document.querySelector(".hero2 .h2grid"), band = null;
+    if (grid) { band = document.createElement("div"); band.className = "av-band"; grid.appendChild(band); band.appendChild(strip); }
+    else hero.insertAdjacentElement("afterend", strip);
+    info = strip.querySelector(".inf");
     var sb = strip.querySelectorAll(".st button"), mine = +(ls("yh_avis_note") || 0);
     function pt(n) { sb.forEach(function (x, i) { x.classList.toggle("on", i < n); }); }
     pt(mine);
@@ -137,6 +140,13 @@
     ".av-car .who{font-size:12.5px;color:#565f74;margin-top:4px}.av-car .dots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}.av-car .dots button{width:9px;height:9px;border-radius:50%;border:0;background:#d5dbe7;padding:0;cursor:pointer}.av-car .dots button.on{background:#f5b400}" +
     ".av-car h4{margin:0 0 6px;font-size:13px;color:#565f74;font-weight:700;text-transform:uppercase;letter-spacing:.04em}";
   document.head.appendChild(cc);
+  var bd = document.createElement("style");
+  bd.textContent = ".av-band{grid-column:1/-1;display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:14px;align-items:stretch}" +
+    ".av-band>div{margin:0!important;width:auto!important;max-width:none!important}" +
+    ".av-band .av-strip{flex-direction:column;justify-content:center;text-align:center;gap:6px}" +
+    "@media (max-width:980px){.av-band{grid-template-columns:1fr 1fr}.av-band .av-car{grid-column:1/-1}}" +
+    "@media (max-width:620px){.av-band{grid-template-columns:1fr}}";
+  document.head.appendChild(bd);
   function ilya(t) { var j = Math.floor((Date.now() - t) / 864e5); return j <= 0 ? "aujourd'hui" : j === 1 ? "hier" : "il y a " + j + " jours"; }
   function esc2(x) { return String(x).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function carrousel(list) {
