@@ -188,7 +188,7 @@ body.zv-open{overflow:hidden}
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a href="/"><img src="/logo.jpg" alt="Logo YH Physique-Chimie"></a>
+  <a href="/"><img src="/logo.jpg" alt="Logo YH Labo"></a>
   <a class="brand" href="/">YH Labo<small>Pr. Youness HAFIDI</small></a>
   <button class="burger" type="button" onclick="this.nextElementSibling.classList.toggle('open')">☰ Menu</button>
 <nav class="menu" aria-label="Menu principal"><a href="/">Accueil</a>
@@ -231,7 +231,7 @@ addEventListener('popstate',()=>{if(!ov.hidden&&location.hash!=='#doc'){ov.hidde
 ov.addEventListener('contextmenu',e=>e.preventDefault());
 bs.forEach(b=>{b.addEventListener('pointerenter',()=>warm(b));b.addEventListener('touchstart',()=>warm(b),{passive:true});
 b.addEventListener('click',e=>{e.preventDefault();last=b;ov.querySelector('.dv-t').textContent=b.dataset.t||'';
-pg.innerHTML=b.dataset.imgs.split(',').map((u,i)=>'<div class="dv-p"><img src="'+u+'" alt="Page '+(i+1)+'" '+(i<2?'fetchpriority="high"':'loading="lazy"')+' draggable="false"><span class="dv-wm">YH Physique-Chimie</span></div>').join('');
+pg.innerHTML=b.dataset.imgs.split(',').map((u,i)=>'<div class="dv-p"><img src="'+u+'" alt="Page '+(i+1)+'" '+(i<2?'fetchpriority="high"':'loading="lazy"')+' draggable="false"><span class="dv-wm">YH Labo</span></div>').join('');
 ov.hidden=false;document.body.style.overflow='hidden';pg.scrollTop=0;history.pushState(null,'','#doc');ov.querySelector('.dv-x').focus();
 try{fetch('https://script.google.com/macros/s/AKfycbxta1pz0xrqrIa9RiENIXd_CQwiQpkvcwtm_sWBH15-UfBTCN4clgsdmtc3HXZtXh4I/exec',{method:'POST',mode:'no-cors',body:JSON.stringify({ev:'ouverture_document',vid:localStorage.getItem('yh_vid')||'',src:'site',dev:/Mobi|Android|iPhone/i.test(navigator.userAgent)?'téléphone':'ordinateur',br:'',niveau:document.title.split(' – ')[0].replace('Physique-Chimie ',''),titre:b.dataset.t,type:b.classList.contains('exc')?'Corrigé':'Examen',canal:'',nouveau:0}),headers:{'Content-Type':'text/plain;charset=utf-8'},keepalive:true}).catch(()=>{});}catch(_){}
 });});})();
@@ -240,9 +240,9 @@ const h=location.hash.slice(1);if(['cours','exercices','devoirs'].includes(h))sh
 <script>
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-ev]');if(!a)return;try{gtag('event',a.dataset.ev,{titre:a.dataset.t||'',lecon:document.title})}catch(x){}});
 </script>
-<script defer src="/js/soutien.js?v=de763b40"></script>
-<script defer src="/js/avis.js?v=0de1dc46"></script>
-<script defer src="/js/suivre.js?v=d85949f6"></script>
+<script defer src="/js/soutien.js?v=2b56e3d4"></script>
+<script defer src="/js/avis.js?v=e460ceb2"></script>
+<script defer src="/js/suivre.js?v=b50f215d"></script>
 <script defer src="/js/lang.js?v=dc16d5d3"></script>
 </body>
 </html>

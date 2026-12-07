@@ -1,4 +1,4 @@
-# YH Physique-Chimie
+# YH Labo
 
 Site : https://yh-physiquechimie.pages.dev
 

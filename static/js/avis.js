@@ -1,4 +1,4 @@
-/* Avis des visiteurs (étoiles + commentaire) — YH Physique-Chimie
+/* Avis des visiteurs (étoiles + commentaire) — YH Labo
    Les avis sont envoyés au Google Sheet « Statistiques YH » (même script que les statistiques). */
 (function () {
   var URL_SCRIPT = "https://script.google.com/macros/s/AKfycbxta1pz0xrqrIa9RiENIXd_CQwiQpkvcwtm_sWBH15-UfBTCN4clgsdmtc3HXZtXh4I/exec";
@@ -52,7 +52,7 @@
     back.innerHTML = '<div class="av-box" role="dialog" aria-modal="true" aria-labelledby="avT">' +
       '<button type="button" class="av-x" aria-label="Fermer">×</button>' +
       '<h2 id="avT">' + (done ? "Tu peux modifier ton avis" : "Ton avis compte !") + '</h2>' +
-      '<p>Combien d\'étoiles donnes-tu au site YH Physique-Chimie ?</p>' +
+      '<p>Combien d\'étoiles donnes-tu au site YH Labo ?</p>' +
       '<fieldset class="av-stars"><legend>Note sur 5</legend>' +
       [1, 2, 3, 4, 5].map(function (n) { return '<input type="radio" name="avn" id="av' + n + '" value="' + n + '"><label for="av' + n + '" title="' + n + ' étoile' + (n > 1 ? "s" : "") + '" aria-label="' + n + ' étoile' + (n > 1 ? "s" : "") + ' : ' + LABELS[n] + '">★</label>'; }).join("") +
       '</fieldset><div class="av-lab" aria-live="polite"></div>' +

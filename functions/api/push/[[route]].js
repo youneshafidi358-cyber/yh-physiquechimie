@@ -68,7 +68,7 @@ async function verifier(kv, origin) {
     const x = nouv[0];
     msg = { titre: "Nouveau : " + x.titre, corps: [x.sousType || TYPES[x.type] || "", NIV[x.niveau] || x.niveau || "", x.unite || ""].filter(Boolean).join(" · "), url: "/?doc=" + encodeURIComponent(x.url) };
   } else {
-    msg = { titre: nouv.length + " nouveaux documents sur YH Physique-Chimie", corps: nouv.slice(0, 3).map((x) => "• " + x.titre).join("\n") + (nouv.length > 3 ? "\n…" : ""), url: "/" };
+    msg = { titre: nouv.length + " nouveaux documents sur YH Labo", corps: nouv.slice(0, 3).map((x) => "• " + x.titre).join("\n") + (nouv.length > 3 ? "\n…" : ""), url: "/" };
   }
   msg.t = Date.now();
   await kv.put("derniere", JSON.stringify(msg));
@@ -96,7 +96,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
     return J({ ok: true });
   }
   if (route === "derniere") {
-    return J((await kv.get("derniere", "json")) || { titre: "YH Physique-Chimie", corps: "Nouveautés sur le site", url: "/" });
+    return J((await kv.get("derniere", "json")) || { titre: "YH Labo", corps: "Nouveautés sur le site", url: "/" });
   }
   if (route === "stats") {
     let n = 0, cur;

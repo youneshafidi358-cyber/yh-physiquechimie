@@ -46,7 +46,7 @@ def render(unite, sim_html="", niveau=""):
                + '</nav>')
         body.append(f'<section class="csec page" id="{sid}" data-p="{k}"><div class="phead">Page {k} / {N}</div><h3 class="cs"><span>{E(num)}</span>{E(title)}</h3>{html}{nav}</section>')
     head = (f'<div class="chead"><span class="ch-b"><img src="/logo.jpg" alt="" width="34" height="34">'
-            f'<span><b>YH Physique-Chimie</b><i>Pr. Youness HAFIDI</i></span></span>'
+            f'<span><b>YH Labo</b><i>Pr. Youness HAFIDI</i></span></span>'
             f'<span class="ch-t">{E(unite)}</span>' + (f'<span class="ch-n">{E(niveau)}</span>' if niveau else '') + '</div>')
     return "<ol>" + "".join(toc) + "</ol>", head + "".join(body)
 

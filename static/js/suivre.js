@@ -1,4 +1,4 @@
-/* Bouton « Suivre le site » : notifications des nouveaux documents — YH Physique-Chimie */
+/* Bouton « Suivre le site » : notifications des nouveaux documents — YH Labo */
 (function () {
   try { fetch("/api/push/tick", { keepalive: true }).catch(function () {}); } catch (e) {}
   var ok = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;

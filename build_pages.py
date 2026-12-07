@@ -214,7 +214,7 @@ def _page(title, desc, canonical, body, jsonld, nav, extra_css, extra_js):
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a href="/"><img src="/logo.jpg" alt="Logo YH Physique-Chimie"></a>
+  <a href="/"><img src="/logo.jpg" alt="Logo YH Labo"></a>
   <a class="brand" href="/">YH Labo<small>Pr. Youness HAFIDI</small></a>
   {nav}
 </div></header>
@@ -369,7 +369,7 @@ addEventListener('popstate',()=>{if(!ov.hidden&&location.hash!=='#doc'){ov.hidde
 ov.addEventListener('contextmenu',e=>e.preventDefault());
 bs.forEach(b=>{b.addEventListener('pointerenter',()=>warm(b));b.addEventListener('touchstart',()=>warm(b),{passive:true});
 b.addEventListener('click',e=>{e.preventDefault();last=b;ov.querySelector('.dv-t').textContent=b.dataset.t||'';
-pg.innerHTML=b.dataset.imgs.split(',').map((u,i)=>'<div class="dv-p"><img src="'+u+'" alt="Page '+(i+1)+'" '+(i<2?'fetchpriority="high"':'loading="lazy"')+' draggable="false"><span class="dv-wm">YH Physique-Chimie</span></div>').join('');
+pg.innerHTML=b.dataset.imgs.split(',').map((u,i)=>'<div class="dv-p"><img src="'+u+'" alt="Page '+(i+1)+'" '+(i<2?'fetchpriority="high"':'loading="lazy"')+' draggable="false"><span class="dv-wm">YH Labo</span></div>').join('');
 ov.hidden=false;document.body.style.overflow='hidden';pg.scrollTop=0;history.pushState(null,'','#doc');ov.querySelector('.dv-x').focus();
 try{fetch('https://script.google.com/macros/s/AKfycbxta1pz0xrqrIa9RiENIXd_CQwiQpkvcwtm_sWBH15-UfBTCN4clgsdmtc3HXZtXh4I/exec',{method:'POST',mode:'no-cors',body:JSON.stringify({ev:'ouverture_document',vid:localStorage.getItem('yh_vid')||'',src:'site',dev:/Mobi|Android|iPhone/i.test(navigator.userAgent)?'téléphone':'ordinateur',br:'',niveau:document.title.split(' – ')[0].replace('Physique-Chimie ',''),titre:b.dataset.t,type:b.classList.contains('exc')?'Corrigé':'Examen',canal:'',nouveau:0}),headers:{'Content-Type':'text/plain;charset=utf-8'},keepalive:true}).catch(()=>{});}catch(_){}
 });});})();
@@ -471,7 +471,7 @@ def build():
         rz = IX.resume_html(L["unite"], lv["short"]); exh = IX.exercices_html(niv, L["unite"]); qz = IX.quiz_html(L["unite"])
         smo = IX.sim_for(L["unite"])
         sim_html = (f'''<div class="labin" id="lab"><p class="lab-k">🧪 Simulation : à toi de manipuler !</p><p class="tip" style="margin:0 0 8px">{E(smo['intro'])}</p>
-<div class="lab"><div class="labhead"><img src="/logo.jpg" alt=""><div><b>Labo YH Physique-Chimie</b><span>{E(smo['title'])}</span></div><div class="sig">Pr. Youness HAFIDI</div></div>
+<div class="lab"><div class="labhead"><img src="/logo.jpg" alt=""><div><b>YH Labo</b><span>{E(smo['title'])}</span></div><div class="sig">Pr. Youness HAFIDI</div></div>
 {('<div class="labbody">' + smo['body'] + '</div>') if not smo['body'].lstrip().startswith('<div class="tabs') else smo['body']}</div></div>''') if smo else ""
         toc, cbody = CO.render(L["unite"], sim_html, lv["short"])
         if not cbody and sim_html:
@@ -791,9 +791,9 @@ ids.forEach(function(i){document.getElementById(i).addEventListener('input',go);
 
     # ---------- À propos / Contact ----------
     ab = f"""<section class="head"><div class="wrap"><div class="crumbs"><a href="/">Accueil</a> › À propos</div><h1>À propos</h1><div class="ar" lang="ar">من أنا</div></div></section>
-<main class="wrap"><div class="intro" style="display:flex;gap:22px;align-items:center;flex-wrap:wrap"><div style="position:relative;flex-shrink:0;margin:auto"><img src="/prof-lg.webp" alt="Pr. Youness HAFIDI, professeur de physique-chimie" width="220" height="239" style="width:220px;height:239px;object-fit:cover;border-radius:18px;border:3px solid var(--gold);display:block"><img src="/logo.jpg" alt="Logo YH Physique-Chimie" style="position:absolute;right:-12px;bottom:-12px;width:64px;height:64px;border-radius:50%;border:3px solid var(--gold);background:#fff"></div>
+<main class="wrap"><div class="intro" style="display:flex;gap:22px;align-items:center;flex-wrap:wrap"><div style="position:relative;flex-shrink:0;margin:auto"><img src="/prof-lg.webp" alt="Pr. Youness HAFIDI, professeur de physique-chimie" width="220" height="239" style="width:220px;height:239px;object-fit:cover;border-radius:18px;border:3px solid var(--gold);display:block"><img src="/logo.jpg" alt="Logo YH Labo" style="position:absolute;right:-12px;bottom:-12px;width:64px;height:64px;border-radius:50%;border:3px solid var(--gold);background:#fff"></div>
 <div style="flex:1;min-width:240px"><p><b>Pr. Youness HAFIDI</b> — professeur de physique-chimie au cycle secondaire.</p>
-<p>YH Physique-Chimie rassemble mes ressources pour les élèves : séries d'exercices et corrigés, devoirs surveillés, résumés en cartes mentales, quiz et simulations interactives, du collège au baccalauréat (examens nationaux 2BAC SM et PC corrigés).</p>
+<p>YH Labo rassemble mes ressources pour les élèves : séries d'exercices et corrigés, devoirs surveillés, résumés en cartes mentales, quiz et simulations interactives, du collège au baccalauréat (examens nationaux 2BAC SM et PC corrigés).</p>
 <p class="ar" lang="ar" dir="rtl">أستاذ الفيزياء والكيمياء بالسلك الثانوي. يضم هذا الموقع سلاسل تمارين مع تصحيحها، وفروضا محروسة، وملخصات، وتمارين تفاعلية، مجانا.</p></div></div>
 <h2 class="sec">Comment utiliser le site</h2>
 <div class="lcards"><a class="lc" style="--c:#1f4e9c" href="/lecons/"><span class="lc-code">01</span><span class="lc-t">📖 Lis le cours</span><span class="lc-m">Définitions, relations et simulation, directement dans la leçon.</span><span class="lc-go">Choisir une leçon →</span></a><a class="lc" style="--c:#1f4e9c" href="/lecons/"><span class="lc-code">02</span><span class="lc-t">✍️ Cherche les exercices</span><span class="lc-m">Seul, sur ta feuille, avant de regarder la correction.</span><span class="lc-go">Choisir une leçon →</span></a><a class="lc" style="--c:#1f4e9c" href="/lecons/"><span class="lc-code">03</span><span class="lc-t">✅ Vérifie</span><span class="lc-m">Clique sur « Voir la réponse » et lis l'erreur fréquente.</span><span class="lc-go">Choisir une leçon →</span></a><a class="lc" style="--c:#1f4e9c" href="/lecons/"><span class="lc-code">04</span><span class="lc-t">🎯 Teste-toi</span><span class="lc-m">Fais le quiz et les applications interactives.</span><span class="lc-go">Choisir une leçon →</span></a></div>

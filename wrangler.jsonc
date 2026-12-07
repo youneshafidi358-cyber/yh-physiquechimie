@@ -1,5 +1,5 @@
 {
-  // Site statique YH Physique-Chimie (Cloudflare Workers + assets)
+  // Site statique YH Labo (Cloudflare Workers + assets)
   "name": "yh-physiquechimie",
   "compatibility_date": "2026-11-01",
   "build": { "command": "python3 build_pages.py static" },

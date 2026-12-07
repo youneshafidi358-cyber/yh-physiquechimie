@@ -1,9 +1,9 @@
-/* Notifications YH Physique-Chimie */
+/* Notifications YH Labo */
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
 self.addEventListener("push", (e) => {
   e.waitUntil(fetch("/api/push/derniere", { cache: "no-store" }).then((r) => r.json()).catch(() => ({}))
-    .then((m) => self.registration.showNotification(m.titre || "YH Physique-Chimie", {
+    .then((m) => self.registration.showNotification(m.titre || "YH Labo", {
       body: m.corps || "Nouveautés sur le site", icon: "/icon-192.png", badge: "/icon-96.png",
       data: { url: m.url || "/" }, tag: "yh-nouveau", renotify: true })));
 });

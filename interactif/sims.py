@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Simulations interactives YH Physique-Chimie (une page autonome par simulation)."""
+"""Simulations interactives YH Labo (une page autonome par simulation)."""
 
 SIM_CSS = r"""
 .lab{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 6px 24px rgba(20,33,61,.06)}

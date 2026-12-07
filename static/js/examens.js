@@ -17,7 +17,7 @@
   ov.addEventListener('contextmenu', function (e) { e.preventDefault(); });
   function show(imgs, title, start) {
     $('.dv-t', ov).textContent = title || '';
-    pg.innerHTML = imgs.split(',').map(function (u, i) { return '<div class="dv-p"><img src="' + u + '" alt="Page ' + (i + 1) + '" ' + (Math.abs(i - (start || 0)) < 2 ? 'fetchpriority="high"' : 'loading="lazy"') + ' draggable="false"><span class="dv-wm">YH Physique-Chimie</span></div>'; }).join('');
+    pg.innerHTML = imgs.split(',').map(function (u, i) { return '<div class="dv-p"><img src="' + u + '" alt="Page ' + (i + 1) + '" ' + (Math.abs(i - (start || 0)) < 2 ? 'fetchpriority="high"' : 'loading="lazy"') + ' draggable="false"><span class="dv-wm">YH Labo</span></div>'; }).join('');
     if (ov.hidden) { ov.hidden = false; document.body.style.overflow = 'hidden'; history.pushState(null, '', '#doc'); }
     var p = pg.children[start || 0]; pg.scrollTop = p ? p.offsetTop - 8 : 0;
   }

@@ -1,4 +1,4 @@
-/* Bandeau « Cours de soutien » en haut de toutes les pages — YH Physique-Chimie */
+/* Bandeau « Cours de soutien » en haut de toutes les pages — YH Labo */
 (function () {
   var WA = "212652236922";
   var msg = "Bonjour Pr. Hafidi, je souhaite des informations sur les cours de soutien (à distance ou à domicile).\nالسلام عليكم أستاذ، أرغب في معلومات حول دروس الدعم والتقوية.";
